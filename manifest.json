@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Auto-Archive News",
+  "version": "1.2",
+  "description": "Auto-archive paywalled articles invisibly",
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://archive.is/*",
+    "https://archive.today/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.volkskrant.nl/*",
+        "*://*.telegraaf.nl/*",
+        "*://*.nrc.nl/*",
+        "*://*.nytimes.com/*"
+      ],
+      "js": ["volkskrant.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
